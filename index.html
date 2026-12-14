@@ -50,7 +50,8 @@ body.theme-ocean .board{background:linear-gradient(135deg,#34799a,#285078)}
  </div>
  <div class="turn-sub" style="margin-top:8px">Adventure mode adds surprise squares. Change your look anytime!</div>
 </div>
-\n<div class="message" id="message" aria-live="polite">Welcome, adventurers! Player 1 goes first. A perfect roll is needed to reach square 100.</div>
+
+<div class="message" id="message" aria-live="polite">Welcome, adventurers! Player 1 goes first. A perfect roll is needed to reach square 100.</div>
 <div class="legend"><span>🪜 Ladder = climb up</span><span>🐍 Snake = slide down</span><span>💜 Player 1</span><span>💚 Player 2</span></div>
 <div><div class="turn-name" style="margin-bottom:7px">How to play</div><ul class="rules"><li>Take turns rolling one die.</li><li>Land on a ladder to climb to its top.</li><li>Land on a snake to slide to its tail.</li><li>You must roll the exact number to reach 100.</li><li>First to 100 wins!</li></ul></div>
 <div class="actions"><button class="secondary" id="reset">↻ New game</button><button class="secondary" id="sound" aria-pressed="false">🔇 Sound off</button></div>
@@ -62,7 +63,9 @@ body.theme-ocean .board{background:linear-gradient(135deg,#34799a,#285078)}
 const ladders={3:22,8:30,20:41,28:55,36:57,51:72,71:92,80:99};
 const snakes={17:7, amo:0,54:34,62:19,64:60,87:24,93:73,95:75,98:79};
 delete snakes.amo;
-const players=[{name:'Player 1',label:'Lavender Star',pos:1,emoji:'💜',cls:'p1',skipNext:false},{name:'Player 2',label:'Mint Comet',pos:1,emoji:'💚',cls:'p2',skipNext:false}];\nconst adventureTiles={12:{icon:'🎁',type:'treasure'},26:{icon:'⭐',type:'star'},44:{icon:'🌀',type:'portal',to:63},58:{icon:'🧊',type:'freeze'},69:{icon:'💎',type:'gem'},84:{icon:'🐉',type:'dragon'}};\nlet mode='classic',gems=[0,0];
+const players=[{name:'Player 1',label:'Lavender Star',pos:1,emoji:'💜',cls:'p1',skipNext:false},{name:'Player 2',label:'Mint Comet',pos:1,emoji:'💚',cls:'p2',skipNext:false}];
+const adventureTiles={12:{icon:'🎁',type:'treasure'},26:{icon:'⭐',type:'star'},44:{icon:'🌀',type:'portal',to:63},58:{icon:'🧊',type:'freeze'},69:{icon:'💎',type:'gem'},84:{icon:'🐉',type:'dragon'}};
+let mode='classic',gems=[0,0];
 let current=0,locked=false,finished=false,soundOn=false;
 const board=document.getElementById('board'),die=document.getElementById('die'),rollBtn=document.getElementById('roll'),message=document.getElementById('message');
 const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
@@ -75,7 +78,8 @@ function makeBoard(){
   el.style.gridRow=String(10-row);el.style.gridColumn=String(col+1);
   const num=document.createElement('span');num.textContent=n;el.appendChild(num);
   if(ladders[n]){el.classList.add('special');const m=document.createElement('span');m.className='mark';m.textContent='🪜';m.title='Ladder to '+ladders[n];el.appendChild(m)}
-  if(snakes[n]){el.classList.add('special');const m=document.createElement('span');m.className='mark';m.textContent='🐍';m.title='Snake down to '+snakes[n];el.appendChild(m)}\n  if(adventureTiles[n]){el.classList.add('event');const m=document.createElement('span');m.className='event-mark';m.textContent=adventureTiles[n].icon;m.title=adventureTiles[n].type;el.appendChild(m)}
+  if(snakes[n]){el.classList.add('special');const m=document.createElement('span');m.className='mark';m.textContent='🐍';m.title='Snake down to '+snakes[n];el.appendChild(m)}
+  if(adventureTiles[n]){el.classList.add('event');const m=document.createElement('span');m.className='event-mark';m.textContent=adventureTiles[n].icon;m.title=adventureTiles[n].type;el.appendChild(m)}
   if(n===1||n===100){const m=document.createElement('span');m.className='mark';m.textContent=n===1?'🚩':'🏆';el.appendChild(m)}
   board.appendChild(el);
  }
@@ -100,16 +104,23 @@ function move(steps){
  const p=players[current],start=p.pos,target=start+steps;
  if(target>100){say(p.name+' rolled '+steps+' — so close! You need an exact roll to reach 100.');finishTurn();return}
  p.pos=target;render();
- if(mode==='adventure'&&adventureTiles[target]){const tile=adventureTiles[target];if(tile.type==='treasure'){p.pos=Math.min(100,p.pos+3);say('🎁 Treasure chest! '+p.name+' finds a little boost and moves 3 spaces to '+p.pos+'.');beep(850,.16);render();if(p.pos===100){win(p);return}finishTurn();return}\n if(tile.type==='star'){say('⭐ Lucky Star! '+p.name+' earns a bonus roll!');beep(920,.18);locked=false;render();return}\n if(tile.type==='portal'){p.pos=tile.to;say('🌀 Portal hop! '+p.name+' warps to square '+tile.to+'!');beep(760,.18);render();finishTurn();return}\n if(tile.type==='freeze'){p.skipNext=true;say('🧊 Frozen tile! '+p.name+' will miss their next turn. Brrr!');beep(260,.2);finishTurn();return}\n if(tile.type==='gem'){gems[current]++;say('💎 Shiny! '+p.name+' collected a gem. Total: '+gems[current]+'.');beep(980,.15);render();finishTurn();return}\n if(tile.type==='dragon'){p.pos=Math.max(1,p.pos-4);say('🐉 A playful dragon swoops by! '+p.name+' gets blown back 4 spaces to '+p.pos+'.');beep(300,.2);render();finishTurn();return}}\n if(ladders[target]){const end=ladders[target];say('🪜 '+p.name+' found a sparkling ladder! Up from '+target+' to '+end+'!');beep(820,.18);setTimeout(()=>{p.pos=end;render();finishTurn()},650);return}
+ if(mode==='adventure'&&adventureTiles[target]){const tile=adventureTiles[target];if(tile.type==='treasure'){p.pos=Math.min(100,p.pos+3);say('🎁 Treasure chest! '+p.name+' finds a little boost and moves 3 spaces to '+p.pos+'.');beep(850,.16);render();if(p.pos===100){win(p);return}finishTurn();return}
+ if(tile.type==='star'){say('⭐ Lucky Star! '+p.name+' earns a bonus roll!');beep(920,.18);locked=false;render();return}
+ if(tile.type==='portal'){p.pos=tile.to;say('🌀 Portal hop! '+p.name+' warps to square '+tile.to+'!');beep(760,.18);render();finishTurn();return}
+ if(tile.type==='freeze'){p.skipNext=true;say('🧊 Frozen tile! '+p.name+' will miss their next turn. Brrr!');beep(260,.2);finishTurn();return}
+ if(tile.type==='gem'){gems[current]++;say('💎 Shiny! '+p.name+' collected a gem. Total: '+gems[current]+'.');beep(980,.15);render();finishTurn();return}
+ if(tile.type==='dragon'){p.pos=Math.max(1,p.pos-4);say('🐉 A playful dragon swoops by! '+p.name+' gets blown back 4 spaces to '+p.pos+'.');beep(300,.2);render();finishTurn();return}}
+ if(ladders[target]){const end=ladders[target];say('🪜 '+p.name+' found a sparkling ladder! Up from '+target+' to '+end+'!');beep(820,.18);setTimeout(()=>{p.pos=end;render();finishTurn()},650);return}
  if(snakes[target]){const end=snakes[target];say('🐍 Oh no! A cheeky cloud serpent! '+p.name+' slides from '+target+' down to '+end+'.');beep(220,.22);setTimeout(()=>{p.pos=end;render();finishTurn()},650);return}
  if(p.pos===100){win(p);return}
  say(p.name+' rolled '+steps+' and landed on square '+p.pos+'. '+(steps===6?'Lucky six! ':'')+'Next up: '+players[1-current].name+'.');finishTurn();
 }
-function win(p){finished=true;say('🏆 '+p.name+' reached the Sky Castle and wins! '+p.emoji+' What a magical race! Gems collected: '+gems[current]+'.');beep(900,.3);render()}\nfunction finishTurn(){setTimeout(()=>{if(!finished){nextTurn();locked=false;render()}},650)}
+function win(p){finished=true;say('🏆 '+p.name+' reached the Sky Castle and wins! '+p.emoji+' What a magical race! Gems collected: '+gems[current]+'.');beep(900,.3);render()}
+function finishTurn(){setTimeout(()=>{if(!finished){nextTurn();locked=false;render()}},650)}
 function reset(){players.forEach(p=>{p.pos=1;p.skipNext=false;delete p.lastRoll});gems=[0,0];current=0;locked=false;finished=false;die.textContent='⚄';say('A fresh adventure begins! Player 1, roll the dice.');render()}
 rollBtn.addEventListener('click',roll);document.getElementById('reset').addEventListener('click',reset);
-document.getElementById('pawn1').addEventListener('change',e=>{players[0].emoji=e.target.value;players[0].label=e.target.options[e.target.selectedIndex].text.replace(/\\s*[^\\w ]+$/u,'');render()});
-document.getElementById('pawn2').addEventListener('change',e=>{players[1].emoji=e.target.value;players[1].label=e.target.options[e.target.selectedIndex].text.replace(/\\s*[^\\w ]+$/u,'');render()});
+document.getElementById('pawn1').addEventListener('change',e=>{players[0].emoji=e.target.value;players[0].label=e.target.options[e.target.selectedIndex].text.replace(/\s*[^\w ]+$/u,'');render()});
+document.getElementById('pawn2').addEventListener('change',e=>{players[1].emoji=e.target.value;players[1].label=e.target.options[e.target.selectedIndex].text.replace(/\s*[^\w ]+$/u,'');render()});
 document.getElementById('theme').addEventListener('change',e=>{document.body.className=e.target.value==='sky'?'':'theme-'+e.target.value;document.querySelector('.board-label').innerHTML='✨ '+e.target.options[e.target.selectedIndex].text.toUpperCase()+' ✨<br><span style="font-weight:500">Race to square 100!</span>'});
 document.getElementById('mode').addEventListener('change',e=>{mode=e.target.value;say(mode==='adventure'?'✨ Adventure mode is on! Watch for treasure, portals, frozen tiles, gems and dragon surprises.':'Classic mode is on. Just snakes, ladders and luck!');});
 document.getElementById('diceSkin').addEventListener('change',e=>{die.className='die skin-'+e.target.value;});
