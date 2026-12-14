@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19132f">
+<title>Snakes & Ladders · Two Little Universes</title>
+<style>
+:root{color-scheme:dark;--ink:#fff8ff;--muted:#d4c6e8;--line:#ffffff24;--lav:#c9a9ff;--pink:#f4b8df;--mint:#a9ead6;--gold:#ffe3a1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:radial-gradient(ellipse at 12% 8%,#49356f 0,transparent 36%),radial-gradient(ellipse at 88% 78%,#294d68 0,transparent 42%),linear-gradient(145deg,#151126,#211a3c 55%,#101d35);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+button{font:inherit;cursor:pointer;color:inherit}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.wrap{width:min(1120px,100%);margin:auto;padding:22px 16px 34px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.03em}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:#e4d7f4;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+header{text-align:center;padding:26px 0 18px}h1{font-size:clamp(30px,6vw,52px);line-height:1.05;letter-spacing:-.045em;margin:0 0 9px}header p{margin:0 auto;color:var(--muted);max-width:580px;line-height:1.5;font-size:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:24px;background:linear-gradient(135deg,#2a2249e8,#171d39ed);box-shadow:0 24px 70px #07071366;overflow:hidden}.board-wrap{padding:12px}.board{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));gap:3px;aspect-ratio:1;width:100%;border-radius:17px;padding:5px;background:linear-gradient(135deg,#4e3b77,#243a59);overflow:hidden}
+.cell{position:relative;min-width:0;min-height:0;border-radius:6px;background:linear-gradient(145deg,#fff2d8,#f4cde5);color:#37264f;display:flex;align-items:flex-start;justify-content:flex-start;padding:3px;font-size:clamp(8px,1.5vw,13px);font-weight:900;box-shadow:inset 0 0 0 1px #ffffff80}.cell:nth-child(4n){background:linear-gradient(145deg,#d9f5e9,#b6d9e8)}.cell:nth-child(7n){background:linear-gradient(145deg,#e6d9ff,#c7b7ee)}.cell.special{box-shadow:inset 0 0 0 2px #fff8,0 0 10px #fff5}.cell .mark{position:absolute;right:2px;bottom:0;font-size:clamp(10px,2vw,19px);filter:drop-shadow(0 1px 2px #49345c66)}.tokens{position:absolute;inset:auto 2px 2px auto;display:flex;gap:1px}.token{width:clamp(10px,2vw,20px);height:clamp(10px,2vw,20px);border-radius:50%;display:grid;place-items:center;font-size:clamp(7px,1.1vw,11px);border:1.5px solid #fff;box-shadow:0 2px 5px #30204488}.token.p1{background:#b28aff}.token.p2{background:#48bfa9}.token.here{transform:translateY(-2px);box-shadow:0 0 0 2px white,0 2px 9px #39264d}
+.board-label{position:absolute;z-index:3;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);background:#201735c9;border:1px solid #fff5;border-radius:14px;padding:7px 10px;text-align:center;font-size:clamp(9px,1.5vw,13px);font-weight:800;box-shadow:0 6px 20px #160f2c88;white-space:nowrap}
+.side{padding:18px;display:grid;gap:14px}.turn-card{border:1px solid var(--line);border-radius:18px;padding:14px;background:#ffffff09}.turn-name{display:flex;align-items:center;gap:9px;font-weight:900}.orb{width:13px;height:13px;border-radius:50%;background:#b28aff;box-shadow:0 0 12px currentColor}.orb.p2{background:#48bfa9}.turn-sub{color:var(--muted);font-size:12px;margin-top:5px}.dice-area{display:flex;align-items:center;gap:13px}.die{width:76px;height:76px;border-radius:19px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#e9ddff);color:#34234d;font-size:43px;font-weight:900;box-shadow:0 8px 22px #08061555,inset 0 0 0 2px #fff}.die.rolling{animation:shake .55s ease}@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(14deg) scale(1.06)}50%{transform:rotate(-14deg) scale(1.06)}75%{transform:rotate(9deg)}}
+.roll{border:0;border-radius:99px;padding:13px 17px;background:linear-gradient(120deg,#c6a6ff,#f0b8df);color:#281a40;font-weight:900;box-shadow:0 7px 18px #09061655;flex:1}.roll:disabled{opacity:.45;cursor:not-allowed}.secondary{border:1px solid var(--line);border-radius:99px;background:#ffffff0b;padding:10px 13px;color:#e9def9}.message{min-height:66px;padding:12px;border-radius:15px;background:#100e24a8;border:1px solid var(--line);color:#e8ddf5;font-size:13px;line-height:1.5}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;color:var(--muted);font-size:12px}.legend span{display:flex;gap:7px;align-items:center}.rules{font-size:12px;color:var(--muted);line-height:1.55;margin:0;padding-left:18px}.actions{display:flex;gap:8px;flex-wrap:wrap}.foot{text-align:center;color:#a99ac3;font-size:11px;margin-top:15px}
+@media(max-width:760px){.wrap{padding:14px 10px 25px}.layout{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr;gap:9px;padding:12px}.side .turn-card:first-child,.side .message,.side .legend,.side .rules,.side .actions{grid-column:1/-1}.board-wrap{padding:7px}.board{gap:2px;padding:3px}.cell{border-radius:4px;padding:2px}.die{width:60px;height:60px;font-size:34px}.turn-card{padding:11px}}@media(max-width:390px){.side{grid-template-columns:1fr}.side>*{grid-column:1/-1}.pill{font-size:9px}.wrap{padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body><main class="wrap">
+<div class="top"><div class="brand">✨ TWO LITTLE UNIVERSES</div><div class="pill">Standalone prototype</div></div>
+<header><h1>🐍 Snakes & Ladders</h1><p>A little race through a magical sky kingdom. Roll the dice, climb the ladders, dodge the sneaky snakes, and see who reaches the stars first.</p></header>
+<div class="layout">
+<section class="panel board-wrap" aria-label="Game board"><div id="board" class="board" aria-label="100-square Snakes and Ladders board"><div class="board-label">✨ THE SKY CASTLE ✨<br><span style="font-weight:500">Race to square 100!</span></div></div></section>
+<aside class="panel side">
+<div class="turn-card"><div class="turn-name"><i id="turnOrb" class="orb"></i><span id="turnName">Player 1's turn</span></div><div class="turn-sub" id="turnPosition">💜 Lavender Star · Square 1</div></div>
+<div class="turn-card"><div class="dice-area"><div class="die" id="die" aria-live="polite">⚄</div><button class="roll" id="roll">Roll dice</button></div><div class="turn-sub" style="margin-top:9px">Tap to roll for your turn.</div></div>
+<div class="message" id="message" aria-live="polite">Welcome, adventurers! Player 1 goes first. A perfect roll is needed to reach square 100.</div>
+<div class="legend"><span>🪜 Ladder = climb up</span><span>🐍 Snake = slide down</span><span>💜 Player 1</span><span>💚 Player 2</span></div>
+<div><div class="turn-name" style="margin-bottom:7px">How to play</div><ul class="rules"><li>Take turns rolling one die.</li><li>Land on a ladder to climb to its top.</li><li>Land on a snake to slide to its tail.</li><li>You must roll the exact number to reach 100.</li><li>First to 100 wins!</li></ul></div>
+<div class="actions"><button class="secondary" id="reset">↻ New game</button><button class="secondary" id="sound" aria-pressed="false">🔇 Sound off</button></div>
+</aside></div><div class="foot">A cozy little local-play prototype · Progress stays on this device only</div>
+</main>
+<script>
+(()=>{
+'use strict';
+const ladders={3:22,8:30,20:41,28:55,36:57,51:72,71:92,80:99};
+const snakes={17:7, amo:0,54:34,62:19,64:60,87:24,93:73,95:75,98:79};
+delete snakes.amo;
+const players=[{name:'Player 1',label:'Lavender Star',pos:1,emoji:'💜',cls:'p1'},{name:'Player 2',label:'Mint Comet',pos:1,emoji:'💚',cls:'p2'}];
+let current=0,locked=false,finished=false,soundOn=false;
+const board=document.getElementById('board'),die=document.getElementById('die'),rollBtn=document.getElementById('roll'),message=document.getElementById('message');
+const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+const specials={...ladders,...snakes};
+function cellFor(n){return board.querySelector('[data-square="'+n+'"]')}
+function makeBoard(){
+ for(let n=1;n<=100;n++){
+  const row=Math.floor((n-1)/10),col=row%2===0?(n-1)%10:9-((n-1)%10);
+  const el=document.createElement('div');el.className='cell';el.dataset.square=n;
+  el.style.gridRow=String(10-row);el.style.gridColumn=String(col+1);
+  const num=document.createElement('span');num.textContent=n;el.appendChild(num);
+  if(ladders[n]){el.classList.add('special');const m=document.createElement('span');m.className='mark';m.textContent='🪜';m.title='Ladder to '+ladders[n];el.appendChild(m)}
+  if(snakes[n]){el.classList.add('special');const m=document.createElement('span');m.className='mark';m.textContent='🐍';m.title='Snake down to '+snakes[n];el.appendChild(m)}
+  if(n===1||n===100){const m=document.createElement('span');m.className='mark';m.textContent=n===1?'🚩':'🏆';el.appendChild(m)}
+  board.appendChild(el);
+ }
+}
+function render(){
+ document.querySelectorAll('.tokens').forEach(x=>x.remove());
+ players.forEach((p,i)=>{const c=cellFor(p.pos);if(!c)return;let box=c.querySelector('.tokens');if(!box){box=document.createElement('div');box.className='tokens';c.appendChild(box)}const t=document.createElement('span');t.className='token '+p.cls+(i===current&&!finished?' here':'');t.textContent=i===0?'1':'2';t.setAttribute('aria-label',p.name);box.appendChild(t)});
+ document.getElementById('turnName').textContent=finished?'Game complete':players[current].name+"'s turn";
+ document.getElementById('turnOrb').className='orb '+(current===1?'p2':'');
+ const p=players[current];document.getElementById('turnPosition').textContent=p.emoji+' '+p.label+' · Square '+p.pos;
+ rollBtn.disabled=locked||finished;
+}
+function say(text){message.textContent=text}
+function beep(freq=520,duration=.1){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext,ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=freq;o.connect(g);g.connect(ctx.destination);g.gain.value=.06;o.start();o.stop(ctx.currentTime+duration);o.onended=()=>ctx.close()}catch(e){}}
+function nextTurn(){current=1-current;render()}
+function roll(){
+ if(locked||finished)return;locked=true;render();const result=1+Math.floor(Math.random()*6);
+ die.classList.remove('rolling');void die.offsetWidth;die.classList.add('rolling');
+ let ticks=0;const spin=setInterval(()=>{die.textContent=faces[Math.floor(Math.random()*6)];ticks++;if(ticks>=8){clearInterval(spin);die.textContent=faces[result-1];players[current].lastRoll=result;beep(600,.12);move(result)}},65);
+}
+function move(steps){
+ const p=players[current],start=p.pos,target=start+steps;
+ if(target>100){say(p.name+' rolled '+steps+' — so close! You need an exact roll to reach 100.');finishTurn();return}
+ p.pos=target;render();
+ if(ladders[target]){const end=ladders[target];say('🪜 '+p.name+' found a sparkling ladder! Up from '+target+' to '+end+'!');beep(820,.18);setTimeout(()=>{p.pos=end;render();finishTurn()},650);return}
+ if(snakes[target]){const end=snakes[target];say('🐍 Oh no! A cheeky cloud serpent! '+p.name+' slides from '+target+' down to '+end+'.');beep(220,.22);setTimeout(()=>{p.pos=end;render();finishTurn()},650);return}
+ if(p.pos===100){finished=true;say('🏆 '+p.name+' reached the Sky Castle and wins! '+(p.emoji)+' What a magical race!');beep(900,.3);render();return}
+ say(p.name+' rolled '+steps+' and landed on square '+p.pos+'. '+(steps===6?'Lucky six! ':'')+'Next up: '+players[1-current].name+'.');finishTurn();
+}
+function finishTurn(){setTimeout(()=>{if(!finished){nextTurn();locked=false;render()}},650)}
+function reset(){players.forEach(p=>{p.pos=1;delete p.lastRoll});current=0;locked=false;finished=false;die.textContent='⚄';say('A fresh adventure begins! Player 1, roll the dice.');render()}
+rollBtn.addEventListener('click',roll);document.getElementById('reset').addEventListener('click',reset);
+document.getElementById('sound').addEventListener('click',e=>{soundOn=!soundOn;e.currentTarget.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';e.currentTarget.setAttribute('aria-pressed',String(soundOn));beep()});
+makeBoard();render();
+})();
+</script>
+</body></html>
